@@ -1,6 +1,7 @@
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
+const smoothingSlider = document.getElementById("smoothingSlider"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
 file.onchange = () => {
@@ -27,7 +28,6 @@ audio.onplay = () => {
     analyzer.connect(audioCtx.destination); // send to your speakers
 
     analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
-    analyzer.smoothingTimeConstant = 0;
 
     data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -38,6 +38,8 @@ audio.onplay = () => {
 };
 
 function draw() {
+  analyzer.smoothingTimeConstant = smoothingSlider.value;
+  console.log(smoothingSlider.value);
   analyzer.getByteFrequencyData(data);
 
   ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles

@@ -14,6 +14,13 @@ body {
   padding: 15px;
 }
 
+.spacedColumn{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
 #audio-picker {
   background: gray;
   display: flex;
@@ -30,6 +37,10 @@ input {
 
 input::file-selector-button {
   display: block;
+}
+
+input[type="range"]{
+  background: white;
 }
 
 footer {
