@@ -1,14 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Audio Visualizer</title>
-</head>
-<body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div id="audio-picker">
+      <input type="file" id="file" accept="audio/*" />
+      <audio id="audio" controls></audio>
+    </div>
+
+    <footer>
+      <p>made by abtu</p>
+      <nav>
+        <ul>
+          <li>
+            <a href="https://github.com/Dan5433">GitHub</a>
+          </li>
+          <li>
+            <a href="https://4btu.itch.io/">Itch</a>
+          </li>
+          <li>
+            <a href="https://hackclub.enterprise.slack.com/team/U0A6QFT7LA3"
+              >Hack Club Slack</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </footer>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

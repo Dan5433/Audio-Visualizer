@@ -44,11 +44,12 @@ function draw() {
 
   const barWidth = canvas.width / data.length; // define a bar width
 
+  ctx.fillStyle = "white";
   for (let i = 0; i < data.length; i++) {
     // loop through all frequencies in our data
     const height = data[i];
 
-    ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 1, height); // create one bar!
+    ctx.fillRect(i * barWidth, canvas.height - height, barWidth, height); // create one bar!
   }
 
   requestAnimationFrame(draw);
