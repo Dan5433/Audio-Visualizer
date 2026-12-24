@@ -39,7 +39,6 @@ audio.onplay = () => {
 
 function draw() {
   analyzer.smoothingTimeConstant = smoothingSlider.value;
-  console.log(smoothingSlider.value);
   analyzer.getByteFrequencyData(data);
 
   ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles

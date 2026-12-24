@@ -1,8 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+
 * {
   box-sizing: border-box;
 }
 
 body {
+  font-family: Schoolbell, cursive, sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -14,7 +17,7 @@ body {
   padding: 15px;
 }
 
-.spacedColumn{
+.spacedColumn {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -30,17 +33,22 @@ body {
   border-radius: 10px;
 }
 
-input {
+input[type="file"] {
   field-sizing: content;
   max-width: 50vw;
+  font-family: inherit;
+}
+
+input::-webkit-file-upload-button {
+  font-family: inherit;
 }
 
 input::file-selector-button {
   display: block;
 }
 
-input[type="range"]{
-  background: white;
+input[type="range"] {
+  accent-color: white;
 }
 
 footer {
