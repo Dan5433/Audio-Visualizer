@@ -14,12 +14,6 @@ body {
   padding: 15px;
 }
 
-canvas {
-  height: 70vh;
-  max-width: 90vw;
-  aspect-ratio: 1/1;
-}
-
 #audio-picker {
   background: gray;
   display: flex;

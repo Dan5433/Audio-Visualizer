@@ -27,7 +27,7 @@ audio.onplay = () => {
     analyzer.connect(audioCtx.destination); // send to your speakers
 
     analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
-    analyzer.smoothingTimeConstant = 0.3;
+    analyzer.smoothingTimeConstant = 0;
 
     data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -42,14 +42,19 @@ function draw() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
-  const barWidth = canvas.width / data.length; // define a bar width
+  const radiusChange = canvas.width / 2 / data.length;
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
 
-  ctx.fillStyle = "white";
-  for (let i = 0; i < data.length; i++) {
+  for (let i = data.length - 1; i >= 0; i--) {
     // loop through all frequencies in our data
-    const height = data[i];
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, i * radiusChange, 0, 2 * Math.PI);
 
-    ctx.fillRect(i * barWidth, canvas.height - height, barWidth, height); // create one bar!
+    const hue = ((data.length - i) / data.length) * 360 - 110; //shift 105 so bass starts at blue
+    const alpha = (data[i] / 255) * 0.8; //multiply by .8 to make changes more visible (range 0 to 0.8)
+    ctx.fillStyle = `hsla(${hue},100%,40%,${alpha})`;
+    ctx.fill();
   }
 
   requestAnimationFrame(draw);
