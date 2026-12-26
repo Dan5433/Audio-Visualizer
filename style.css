@@ -16,6 +16,7 @@ body {
   color: white;
   margin: 0;
   padding: 15px;
+  font-size: 20px;
 }
 
 .spacedColumn {
@@ -42,18 +43,34 @@ input[type="file"] {
   field-sizing: content;
   max-width: 50vw;
   font-family: inherit;
+  font-size: 12px;
 }
 
-input::-webkit-file-upload-button {
-  font-family: inherit;
-}
-
+input::-webkit-file-upload-button,
 input::file-selector-button {
+  font-family: inherit;
+  border-radius: 5px;
+  border-style: solid;
+  font-size: 20px;
   display: block;
 }
 
 input[type="range"] {
   accent-color: white;
+}
+
+select,
+option {
+  font-size: 15px;
+  font-family: inherit;
+  border-radius: 5px;
+  border-style: solid;
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+  font-family: Schoolbell, cursive, sans-serif;
+  font-size: 18px;
 }
 
 footer {
