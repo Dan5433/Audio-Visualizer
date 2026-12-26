@@ -7,8 +7,10 @@ const canvas = document.getElementById("canvas"); // the tag we draw our visuali
 const smoothingSlider = document.getElementById("smoothingSlider");
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
-canvas.width = Math.round(document.documentElement.clientWidth);
-canvas.height = Math.round(document.documentElement.clientHeight / 2);
+window.onresize = () => {
+  canvas.width = Math.round(document.documentElement.clientWidth);
+  canvas.height = Math.round(document.documentElement.clientHeight / 2);
+};
 
 audio.src = presetDropdown.value;
 
