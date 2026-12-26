@@ -4,17 +4,30 @@
     <meta charset="UTF-8" />
     <title>Audio Visualizer</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="icon.png">
+    <link rel="icon" href="icon.png" />
   </head>
   <body>
     <canvas id="canvas" width="500" height="500"></canvas>
 
     <nav id="audio-picker">
-      <input type="file" id="file" accept="audio/*" />
+      <div class="spacedColumn">
+        <select id="presetDropdown">
+          <option value="songs\Chiptune.wav">Chiptune</option>
+          <option value="songs\UNDERTALE.wav">Undertale</option>
+          <option value="songs\Breakcore Metal.wav">Metal</option>
+        </select>
+        <input type="file" id="file" accept="audio/*" />
+      </div>
       <audio id="audio" controls></audio>
       <div class="spacedColumn">
         <label for="smoothingSlider"><p>Smoothing</p></label>
-        <input type="range" id="smoothingSlider" min="0" max="0.9" step="0.05" />
+        <input
+          type="range"
+          id="smoothingSlider"
+          min="0"
+          max="0.9"
+          step="0.05"
+        />
       </div>
     </nav>
 

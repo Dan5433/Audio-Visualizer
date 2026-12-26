@@ -5,6 +5,7 @@
 }
 
 body {
+  text-align: center;
   font-family: Schoolbell, cursive, sans-serif;
   display: flex;
   flex-direction: column;
@@ -21,7 +22,11 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
+  gap: 10px;
+}
+.spacedColumn p {
+  margin: 0;
 }
 
 #audio-picker {
