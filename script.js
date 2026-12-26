@@ -7,6 +7,8 @@ const canvas = document.getElementById("canvas"); // the tag we draw our visuali
 const smoothingSlider = document.getElementById("smoothingSlider");
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
+canvas.height = Math.round(document.documentElement.clientHeight / 2);
+
 audio.src = presetDropdown.value;
 
 file.onchange = () => {
@@ -52,7 +54,7 @@ function draw() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
-  const radiusChange = canvas.width / 2 / data.length;
+  const radiusChange = Math.min(canvas.width, canvas.height) / 2 / data.length;
   const centerX = canvas.width / 2;
   const centerY = canvas.height / 2;
 
